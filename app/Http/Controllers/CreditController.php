@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Resources\FeatureResource;
 use App\Http\Resources\PackageResource;
-use App\Models\Package;
 use App\Models\Feature;
+use App\Models\Package;
 use App\Models\Transaction;
 use Illuminate\Support\Facades\Auth;
 
@@ -94,31 +94,31 @@ class CreditController extends Controller
                 $endpoint_secret
             );
         } catch (\UnexpectedValueException $e) {
-            //invalid payload
-            return response('',400);
+            // invalid payload
+            return response('', 400);
         } catch (\Stripe\Exception\SignatureVerificationException $e) {
-            //invalid signature 
+            // invalid signature
             return response('', 400);
         }
 
-        //Handle the event
+        // Handle the event
         switch ($event->type) {
             case 'checkout.session.completed':
                 $session = $event->data->object;
 
-            $transaction = Transaction::where('session_id',
-            $session->id)->first();
+                $transaction = Transaction::where('session_id',
+                    $session->id)->first();
 
-            if($transaction && $transaction->status ==='pending'){
-                $transaction->status = 'paid';
-                $transaction->save();
-                $transaction->user->avalaible_credits += $transaction->credits;
-                $transaction->user->save();
-            }
+                if ($transaction && $transaction->status === 'pending') {
+                    $transaction->status = 'paid';
+                    $transaction->save();
+                    $transaction->user->avalaible_credits += $transaction->credits;
+                    $transaction->user->save();
+                }
 
-            //handle other types    
+                // handle other types
             default:
-                echo 'Received unknow event type ' . $event->type;
+                echo 'Received unknow event type '.$event->type;
         }
 
         return response('');
