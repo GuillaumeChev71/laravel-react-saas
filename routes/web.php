@@ -3,6 +3,7 @@
 use App\Http\Controllers\Feature1Controller;
 use App\Http\Controllers\Feature2Controller;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\CreditController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -12,9 +13,11 @@ Route::get('/', function () {
         'canLogin' => Route::has('login'),
         'canRegister' => Route::has('register'),
         'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
+        'phpVersion' => PHP_VERSION, 
     ]);
 });
+
+Route::post('/buy-credits/webhook',[CreditController::class,'webhook'])->name('credit.webhook');
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
@@ -26,6 +29,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/feature2', [Feature2Controller::class, 'index'])->name('feature2.index');
     Route::post('/feature2', [Feature2Controller::class, 'calculate'])->name('feature2.calculate');
+
+    Route::get('buy-credits', [CreditController::class, 'index'])->name('credit.index');
+    Route::get('buy-credits/success', [CreditController::class, 'success'])->name('credit.success');
+    Route::get('buy-credits/cancel', [CreditController::class, 'cancel'])->name('credit.cancel');
+
+    Route::post('/buy-credits/{package}', [CreditController::class, 'buyCredits'])->name('credit.buy');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

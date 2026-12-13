@@ -1,8 +1,8 @@
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { Head } from "@inertiajs/react";
-import CreditPricingCards from "@/Components/CreditPricingCards";
+import PackagesPricingCards from "@/Components/PackagesPricingCards";
 
-export default function Index({ auth, packages, features, succes, error }) {
+export default function Index({ auth, packages, features, success, error }) {
     const availableCredits = auth.user.available_credits;
 
     return (
@@ -42,19 +42,21 @@ export default function Index({ auth, packages, features, succes, error }) {
                         className="bg-white dark:bg-gray-800
                     overflow-hidden shadow-sm sm:rounded-lg relative"
                     >
-                        <div className="flex flex-col gap-3 items-center p-4">
+                        <div className="flex flex-col gap-2 items-center p-4">
                             <img
                                 src="/assets/coin.png"
                                 alt=""
-                                className="w-[100-px]"
+                                className="w-16 h-16"
                             />
-                            <h3 className="text-white text-2xl">
+                            <h3 className="text-white text-xl">
                                 You have {availableCredits} credits.
                             </h3>
                         </div>
                     </div>
-                    <CreditPricingCards packages={packages.data} features=
-                    {features.data} />
+                    <PackagesPricingCards
+                        packages={packages.data}
+                        features={features.data}
+                    />
                 </div>
             </div>
         </AuthenticatedLayout>

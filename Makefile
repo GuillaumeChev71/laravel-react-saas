@@ -23,10 +23,10 @@ help: ## Affiche cette aide
 # ---- Docker : démarrage / arrêt ----
 
 up: ## Build et démarre tout le projet (PostgreSQL + app Laravel)
->$(DC) up -d --build
+>$(DC) up -d --build --wait --wait-timeout 180
 
 up-build: ## Build l'image Docker, démarre les conteneurs et build le frontend
->$(DC) up -d --build
+>$(DC) up -d --build --wait --wait-timeout 180
 >$(NPM) run build
 
 down: ## Arrête tous les conteneurs
@@ -39,7 +39,7 @@ sh: ## Ouvre un shell dans le conteneur app
 >$(EXEC) sh
 
 rebuild: ## Rebuild l'image Docker et redémarre
->$(DC) up -d --build --force-recreate
+>$(DC) up -d --build --force-recreate --wait --wait-timeout 180
 
 # ---- Artisan (dans le conteneur) ----
 

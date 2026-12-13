@@ -17,7 +17,7 @@ class CreditController extends Controller
         $packages = Package::all();
         $features = Feature::where('active', true)->get();
 
-        return inertia('Credit/index', [
+        return inertia('Credit/Index', [
             'packages' => PackageResource::collection($packages),
             'features' => FeatureResource::collection($features),
             'success' => session('success'),
@@ -40,7 +40,7 @@ class CreditController extends Controller
                             'name' => $package->name.' - '.
                             $package->credits.' credits',
                         ],
-                        'unit_amont' => $package->price * 100,
+                        'unit_amount' => $package->price * 100,
                     ],
                     'quantity' => 1,
                 ],
@@ -112,7 +112,7 @@ class CreditController extends Controller
                 if ($transaction && $transaction->status === 'pending') {
                     $transaction->status = 'paid';
                     $transaction->save();
-                    $transaction->user->avalaible_credits += $transaction->credits;
+                    $transaction->user->available_credits += $transaction->credits;
                     $transaction->user->save();
                 }
 

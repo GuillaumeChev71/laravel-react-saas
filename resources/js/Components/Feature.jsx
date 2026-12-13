@@ -26,7 +26,7 @@ export default function Feature({ feature, answer, children }) {
                     )}
                     <div className="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg relative">
                         {availableCredits !== null &&
-                            feature.credit_cost > availableCredits && (
+                            feature.required_credits > availableCredits && (
                                 <div
                                     className="absolute left-0 top-0 right-0 bottom-0 z-20 flex flex-col
                                     items-center justify-center bg-white/70 gap-3"
@@ -39,7 +39,7 @@ export default function Feature({ feature, answer, children }) {
                                     <div>
                                         You do not have enough credits to use
                                         this feature. Go {"  "}
-                                        <Link href="/" className="underline">
+                                        <Link href={route('credit.index')} className="underline">
                                             Buy more credits
                                         </Link>
                                         .
