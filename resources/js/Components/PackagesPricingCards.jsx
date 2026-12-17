@@ -44,11 +44,8 @@ export default function CreditPricingCards({ packages, features }) {
                             </span>
                         </div>
 
-                        <ul
-                            role="list"
-                            className="mb-8 space-y-4 text-left"
-                        >
-                            {features.map((feature)=> (
+                        <ul role="list" className="mb-8 space-y-4 text-left">
+                            {features.map((feature) => (
                                 <li
                                     key={feature.id}
                                     className="flex items-center space-x-3"
@@ -72,7 +69,7 @@ export default function CreditPricingCards({ packages, features }) {
                             ))}
                         </ul>
                         <form
-                            action={route("credit.buy",p)}
+                            action={route("credit.buy", p)}
                             method="post"
                             className="w-full"
                         >
@@ -81,16 +78,16 @@ export default function CreditPricingCards({ packages, features }) {
                                 name="_token"
                                 value={csrf_token}
                                 autoComplete="off"
-                            >
-                            </input>
-                            <button className="bg-blue-600
+                            ></input>
+                            <button
+                                className="bg-blue-600
                             hover:bg-blue-700 focus:ring-4 font-medium
                             rounded-lg text-sm px-5 py-2.5 text-center
-                            text-white focus:ring-blue-900 w-full">
+                            text-white focus:ring-blue-900 w-full"
+                            >
                                 Get started
                             </button>
                         </form>
-
                     </div>
                 ))}
             </div>

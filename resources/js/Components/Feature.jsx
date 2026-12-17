@@ -39,7 +39,10 @@ export default function Feature({ feature, answer, children }) {
                                     <div>
                                         You do not have enough credits to use
                                         this feature. Go {"  "}
-                                        <Link href={route('credit.index')} className="underline">
+                                        <Link
+                                            href={route("credit.index")}
+                                            className="underline"
+                                        >
                                             Buy more credits
                                         </Link>
                                         .

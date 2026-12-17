@@ -1,9 +1,9 @@
 <?php
 
+use App\Http\Controllers\CreditController;
 use App\Http\Controllers\Feature1Controller;
 use App\Http\Controllers\Feature2Controller;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\CreditController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -13,15 +13,13 @@ Route::get('/', function () {
         'canLogin' => Route::has('login'),
         'canRegister' => Route::has('register'),
         'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION, 
+        'phpVersion' => PHP_VERSION,
     ]);
 });
 
-Route::post('/buy-credits/webhook',[CreditController::class,'webhook'])->name('credit.webhook');
+Route::post('/buy-credits/webhook', [CreditController::class, 'webhook'])->name('credit.webhook');
 
-Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', )->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/feature1', [Feature1Controller::class, 'index'])->name('feature1.index');

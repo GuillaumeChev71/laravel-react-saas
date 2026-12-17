@@ -18,7 +18,11 @@ class UsedFeatureResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-
+            'id' => $this->id,
+            'credits' => $this->credits,
+            'feature' => new FeatureResource($this->feature),
+            'created_at' => $this->created_at->format('Y-m-d H:i:s'),
+            'data' => $this->data,
         ];
     }
 }
