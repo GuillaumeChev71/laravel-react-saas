@@ -15,6 +15,14 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
+const operators = {
+    "feature2.index": "−",
+};
+
+function getOperator(feature) {
+    return operators[feature.route_name] ?? "+";
+}
+
 export default function Dashboard({ usedFeatures }) {
     const previousUrl = usedFeatures.links?.prev;
     const nextUrl = usedFeatures.links?.next;
@@ -61,7 +69,8 @@ export default function Dashboard({ usedFeatures }) {
                                         {usedFeature.created_at}
                                     </TableCell>
                                     <TableCell>
-                                        {usedFeature.data.number1} +{" "}
+                                        {usedFeature.data.number1}{" "}
+                                        {getOperator(usedFeature.feature)}{" "}
                                         {usedFeature.data.number2}
                                     </TableCell>
                                 </TableRow>
