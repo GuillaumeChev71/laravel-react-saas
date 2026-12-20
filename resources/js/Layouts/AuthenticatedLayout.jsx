@@ -26,7 +26,7 @@ import {
     SidebarProvider,
     SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { Link, usePage } from "@inertiajs/react";
+import { Link, router, usePage } from "@inertiajs/react";
 import {
     Calculator,
     ChevronsUpDown,
@@ -153,15 +153,13 @@ export default function AuthenticatedLayout({ header, children }) {
                                             Profile
                                         </Link>
                                     </DropdownMenuItem>
-                                    <DropdownMenuItem asChild>
-                                        <Link
-                                            href={route("logout")}
-                                            method="post"
-                                            as="button"
-                                        >
-                                            <LogOut />
-                                            Log Out
-                                        </Link>
+                                    <DropdownMenuItem
+                                        onSelect={() =>
+                                            router.post(route("logout"))
+                                        }
+                                    >
+                                        <LogOut />
+                                        Log Out
                                     </DropdownMenuItem>
                                 </DropdownMenuContent>
                             </DropdownMenu>
