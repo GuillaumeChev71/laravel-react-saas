@@ -1,94 +1,104 @@
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
-import { Head } from "@inertiajs/react";
+import { Head, Link } from "@inertiajs/react";
+import {
+    Card,
+    CardFooter,
+} from "@/components/ui/card";
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
-export default function Dashboard({ auth, usedFeatures }) {
+export default function Dashboard({ usedFeatures }) {
+    const previousUrl = usedFeatures.links?.prev;
+    const nextUrl = usedFeatures.links?.next;
+
     return (
         <AuthenticatedLayout
             header={
-                <h2 className="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">
+                <h1 className="text-2xl font-semibold tracking-tight">
                     Dashboard
-                </h2>
+                </h1>
             }
         >
             <Head title="Dashboard" />
 
-            <div className="py-12">
-                <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
-                    <div className="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-gray-800">
-                        <div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
-                            <table class="w-full text-sm text-left rtl:text-right text-body">
-                                <thead class="bg-neutral-secondary-soft border-b border-default">
-                                    <tr>
-                                        <th
-                                            scope="col"
-                                            class="px-6 py-3 font-medium"
-                                        >
-                                            Feature
-                                        </th>
-                                        <th
-                                            scope="col"
-                                            class="px-6 py-3 font-medium"
-                                        >
-                                            Credits
-                                        </th>
-                                        <th
-                                            scope="col"
-                                            class="px-6 py-3 font-medium"
-                                        >
-                                            Category
-                                        </th>
-                                        <th
-                                            scope="col"
-                                            class="px-6 py-3 font-medium"
-                                        >
-                                            Date
-                                        </th>
-                                        <th
-                                            scope="col"
-                                            class="px-6 py-3 font-medium"
-                                        >
-                                            Additional Data
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {usedFeatures.data.map((usedFeature)=>(
-                                        <tr
-                                            key={usedFeature.id}
-                                            className="bg-neutral-primary border-b border-default"
-                                        >
-                                            <th
-                                                scope="row"
-                                                className="px-6 py-4 font-medium text-heading whitespace-nowrap"
-                                            >
-                                                {usedFeature.feature.name}
-                                            </th>
-                                            <td class="px-6 py-4">
-                                                {usedFeature.credits}
-                                            </td>
-                                            <td class="px-6 py-4">
-                                                {usedFeature.created_at}
-                                            </td>
-                                            <td class="px-6 py-4">
-                                                {usedFeature.data}
-                                            </td>
-                                        </tr>
-                                    ))}
-                                    {!usedFeatures.data.length && (
-                                        <tr>
-                                            <td
-                                                colSpan="4"
-                                                className="text-center p-8"
-                                            >
-                                                You have not used any features yet
-                                            </td>
-                                        </tr>
-                                    )}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
+            <div className="max-w-7xl mx-auto">
+                <Card>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Feature</TableHead>
+                                <TableHead>Credits</TableHead>
+                                <TableHead>Category</TableHead>
+                                <TableHead>Date</TableHead>
+                                <TableHead>Additional Data</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {usedFeatures.data.map((usedFeature) => (
+                                <TableRow key={usedFeature.id}>
+                                    <TableCell className="font-medium">
+                                        {usedFeature.feature.name}
+                                    </TableCell>
+                                    <TableCell>
+                                        <Badge variant="secondary">
+                                            {usedFeature.credits}
+                                        </Badge>
+                                    </TableCell>
+                                    <TableCell>
+                                        <Badge variant="outline">
+                                            {usedFeature.feature.name}
+                                        </Badge>
+                                    </TableCell>
+                                    <TableCell>
+                                        {usedFeature.created_at}
+                                    </TableCell>
+                                    <TableCell>
+                                        {usedFeature.data.number1} +{" "}
+                                        {usedFeature.data.number2}
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                            {!usedFeatures.data.length && (
+                                <TableRow>
+                                    <TableCell
+                                        colSpan={5}
+                                        className="h-24 text-center text-muted-foreground"
+                                    >
+                                        You have not used any features yet
+                                    </TableCell>
+                                </TableRow>
+                            )}
+                        </TableBody>
+                    </Table>
+                    <CardFooter className="justify-between">
+                        {previousUrl ? (
+                            <Button variant="ghost" size="sm" asChild>
+                                <Link href={previousUrl}>Previous</Link>
+                            </Button>
+                        ) : (
+                            <span className="opacity-50 px-2.5 py-1 text-sm">
+                                Previous
+                            </span>
+                        )}
+                        {nextUrl ? (
+                            <Button variant="ghost" size="sm" asChild>
+                                <Link href={nextUrl}>Next</Link>
+                            </Button>
+                        ) : (
+                            <span className="opacity-50 px-2.5 py-1 text-sm">
+                                Next
+                            </span>
+                        )}
+                    </CardFooter>
+                </Card>
             </div>
         </AuthenticatedLayout>
     );

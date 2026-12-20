@@ -1,63 +1,44 @@
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { Head } from "@inertiajs/react";
-import PackagesPricingCards from "@/Components/PackagesPricingCards";
+import { Alert } from "@/components/ui/alert";
+import { Card, CardContent } from "@/components/ui/card";
+import { Coins } from "lucide-react";
+import PackagesPricingCards from "@/components/PackagesPricingCards";
 
 export default function Index({ auth, packages, features, success, error }) {
     const availableCredits = auth.user.available_credits;
 
     return (
         <AuthenticatedLayout
-            user={auth.user}
             header={
-                <h2
-                    className="font-semibold text-x1 text-gray-800
-                dark:tex-gray-200 leading-tight"
-                >
+                <h1 className="text-2xl font-semibold tracking-tight">
                     Your Credits
-                </h2>
+                </h1>
             }
         >
             <Head title="Your Credits" />
 
-            <div className="py-12">
-                <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                    {success && (
-                        <div
-                            className="rounded-lg bg-emerald-500
-                    text-gray-100 p-3 mb-4"
-                        >
-                            {success}
-                        </div>
-                    )}
-                    {error && (
-                        <div
-                            className="rounded-lg bg-red-500
-                    text-gray-100 p-3 mb-4"
-                        >
-                            {error}
-                        </div>
-                    )}
+            <div className="max-w-7xl mx-auto">
+                {success && <Alert className="mb-4">{success}</Alert>}
+                {error && (
+                    <Alert variant="destructive" className="mb-4">
+                        {error}
+                    </Alert>
+                )}
 
-                    <div
-                        className="bg-white dark:bg-gray-800
-                    overflow-hidden shadow-sm sm:rounded-lg relative"
-                    >
-                        <div className="flex flex-col gap-2 items-center p-4">
-                            <img
-                                src="/assets/coin.png"
-                                alt=""
-                                className="w-16 h-16"
-                            />
-                            <h3 className="text-white text-xl">
-                                You have {availableCredits} credits.
-                            </h3>
-                        </div>
-                    </div>
-                    <PackagesPricingCards
-                        packages={packages.data}
-                        features={features.data}
-                    />
-                </div>
+                <Card>
+                    <CardContent className="flex flex-col items-center justify-center gap-2 p-8">
+                        <Coins className="size-12 text-muted-foreground" />
+                        <p>
+                            You have {availableCredits} credits.
+                        </p>
+                    </CardContent>
+                </Card>
+
+                <PackagesPricingCards
+                    packages={packages.data}
+                    features={features.data}
+                />
             </div>
         </AuthenticatedLayout>
     );

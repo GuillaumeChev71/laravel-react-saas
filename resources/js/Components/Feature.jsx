@@ -1,64 +1,77 @@
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { Head, Link, usePage } from "@inertiajs/react";
+import {
+    Card,
+    CardAction,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from "@/components/ui/card";
+import { Alert, AlertTitle } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Calculator, Lock } from "lucide-react";
 
 export default function Feature({ feature, answer, children }) {
     const { auth } = usePage().props;
 
     const availableCredits = auth.user.available_credits;
 
+    const isLocked =
+        availableCredits !== null &&
+        feature.required_credits > availableCredits;
+
     return (
         <AuthenticatedLayout
-            user={auth.user}
             header={
-                <h2 className="font-semibold text-xl text-gray-200 leading-tight">
+                <h1 className="text-2xl font-semibold tracking-tight">
                     {feature.name}
-                </h2>
+                </h1>
             }
         >
             <Head title={feature.name} />
 
-            <div className="py-12">
-                <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                    {answer !== null && (
-                        <div className="mb-3 py-3 px-5 rounded text-white bg-emerald-600 text-xl">
+            <div className="max-w-2xl mx-auto">
+                {answer !== null && (
+                    <Alert className="mb-4">
+                        <Calculator />
+                        <AlertTitle>
                             Result of the calculation: {answer}
-                        </div>
-                    )}
-                    <div className="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg relative">
-                        {availableCredits !== null &&
-                            feature.required_credits > availableCredits && (
-                                <div
-                                    className="absolute left-0 top-0 right-0 bottom-0 z-20 flex flex-col
-                                    items-center justify-center bg-white/70 gap-3"
-                                >
-                                    <img
-                                        src="/images/lock.svg"
-                                        alt="Locked"
-                                        className="w-20 h-20"
-                                    />
-                                    <div>
-                                        You do not have enough credits to use
-                                        this feature. Go {"  "}
-                                        <Link
-                                            href={route("credit.index")}
-                                            className="underline"
-                                        >
-                                            Buy more credits
-                                        </Link>
-                                        .
-                                    </div>
-                                </div>
-                            )}
+                        </AlertTitle>
+                    </Alert>
+                )}
 
-                        <div className="p-8 text-gray-400 border-b pb-4">
-                            <p>{feature.description}</p>
-                            <p className="text-sm italic text-right">
-                                Requires {feature.required_credits} credits.
-                            </p>
-                        </div>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>{feature.name}</CardTitle>
+                        <CardDescription>
+                            {feature.description}
+                        </CardDescription>
+                        <CardAction>
+                            <Badge>
+                                Requires {feature.required_credits} credits
+                            </Badge>
+                        </CardAction>
+                    </CardHeader>
+                    <CardContent className="relative">
+                        {isLocked && (
+                            <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 rounded-b-xl bg-background/70 backdrop-blur-sm p-4 text-center">
+                                <Lock className="size-12 text-muted-foreground" />
+                                <div>
+                                    You do not have enough credits to use this
+                                    feature.
+                                </div>
+                                <Button variant="outline" size="sm" asChild>
+                                    <Link href={route("credit.index")}>
+                                        Buy more credits
+                                    </Link>
+                                </Button>
+                            </div>
+                        )}
                         {children}
-                    </div>
-                </div>
+                    </CardContent>
+                </Card>
             </div>
         </AuthenticatedLayout>
     );

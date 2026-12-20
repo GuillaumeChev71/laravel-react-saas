@@ -1,13 +1,12 @@
-import InputError from "@/Components/InputError";
-import InputLabel from "@/Components/InputLabel";
-import TextInput from "@/Components/TextInput";
-import PrimaryButton from "@/Components/PrimaryButton";
 import { useForm } from "@inertiajs/react";
-import Feature from "@/Components/Feature";
-import { use } from "react";
+import Feature from "@/components/Feature";
+import InputError from "@/components/InputError";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export default function Index({ feature, answer }) {
-    const { data, setData, post, processing, errors } = useForm({
+    const { data, setData, post, processing, errors, reset } = useForm({
         number1: "",
         number2: "",
     });
@@ -15,45 +14,45 @@ export default function Index({ feature, answer }) {
     const submit = (e) => {
         e.preventDefault();
         post(route("feature2.calculate"), {
-            onSuccess: () => {
-                reset();
-            },
+            onSuccess: () => reset(),
         });
     };
 
     return (
         <Feature feature={feature} answer={answer}>
-            <form onSubmit={submit} className="p-8 grid grid-cols-2 gap-3">
-                <div>
-                    <InputLabel htmlFor="number1" value="Number 1" />
-                    <TextInput
+            <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+                <div className="flex flex-col gap-2">
+                    <Label htmlFor="number1">Number 1</Label>
+                    <Input
                         id="number1"
                         type="text"
                         name="number1"
                         value={data.number1}
-                        className="mt-1 block w-full"
                         onChange={(e) => setData("number1", e.target.value)}
                     />
-                    <InputError message={errors.number1} className="mt-2" />
+                    <InputError message={errors.number1} />
                 </div>
 
-                <div>
-                    <InputLabel htmlFor="number2" value="Number 2" />
-                    <TextInput
+                <div className="flex flex-col gap-2">
+                    <Label htmlFor="number2">Number 2</Label>
+                    <Input
                         id="number2"
                         type="text"
                         name="number2"
                         value={data.number2}
-                        className="mt-1 block w-full"
                         onChange={(e) => setData("number2", e.target.value)}
                     />
-                    <InputError message={errors.number2} className="mt-2" />
+                    <InputError message={errors.number2} />
+                </div>
 
-                    <div className="flex items-center justify-end mt-4 col-span-2">
-                        <PrimaryButton className="ml-4" disabled={processing}>
-                            Calculate
-                        </PrimaryButton>
-                    </div>
+                <div className="sm:col-span-2">
+                    <Button
+                        type="submit"
+                        className="w-full sm:w-auto"
+                        disabled={processing}
+                    >
+                        Calculate
+                    </Button>
                 </div>
             </form>
         </Feature>

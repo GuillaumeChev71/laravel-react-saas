@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CreditController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Feature1Controller;
 use App\Http\Controllers\Feature2Controller;
 use App\Http\Controllers\ProfileController;
@@ -19,9 +20,12 @@ Route::get('/', function () {
 
 Route::post('/buy-credits/webhook', [CreditController::class, 'webhook'])->name('credit.webhook');
 
-Route::get('/dashboard', )->middleware(['auth', 'verified'])->name('dashboard');
+
 
 Route::middleware('auth')->group(function () {
+
+    Route::get('/dashboard',[DashboardController::class,'index'])->middleware(['auth', 'verified'])->name('dashboard');
+
     Route::get('/feature1', [Feature1Controller::class, 'index'])->name('feature1.index');
     Route::post('/feature1', [Feature1Controller::class, 'calculate'])->name('feature1.calculate');
 
