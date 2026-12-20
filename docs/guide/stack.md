@@ -11,7 +11,8 @@
 
 ## Frontend
 
-- **Framework** : React 18 avec Inertia.js v3
+- **Framework** : React 19 avec Inertia.js v3 (requis par les composants
+  shadcn/ui v4, qui s'appuient sur les refs-as-props de React 19)
 - **Composants UI** : [shadcn/ui](https://ui.shadcn.com/) (Radix UI + CVA)
 - **Styling** : Tailwind CSS v4 (config CSS-first, thème dark par défaut)
 - **Icônes** : [Lucide](https://lucide.dev/)
