@@ -28,9 +28,19 @@ Arrêter les conteneurs :
 make down
 ```
 
+::: warning Vendor du conteneur
+Le `vendor/` du conteneur est un **volume Docker nommé**, distinct de celui de
+votre machine. Après un `composer update` en local, mettez-le à jour pour que
+`localhost:8000` utilise les mêmes dépendances :
+
+```bash
+docker exec laravel_saas_app composer install
+```
+:::
+
 ## Option 2 : Local (sans Docker)
 
-Nécessite PHP, Composer et Node installés localement.
+Nécessite **PHP 8.3+**, Composer et Node installés localement.
 
 ### Backend + frontend ensemble
 

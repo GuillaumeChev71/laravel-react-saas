@@ -28,6 +28,7 @@ export default defineUserConfig({
           children: [
             '/guide/',
             '/guide/stack',
+            '/guide/features',
           ],
         },
         {
@@ -41,6 +42,7 @@ export default defineUserConfig({
           text: 'Développement',
           children: [
             '/guide/development',
+            '/guide/frontend',
             '/guide/commands',
           ],
         },

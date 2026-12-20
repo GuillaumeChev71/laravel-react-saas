@@ -31,6 +31,22 @@ Le projet dispose d'un Makefile avec les cibles suivantes :
 | `make front` | Lance le frontend (`npm run dev`) |
 | `make dev` | Lance back + front ensemble |
 
+### Qualité (local)
+
+| Cible | Description |
+|-------|-------------|
+| `make audit` | Vulnérabilités back (`composer audit`) + front (`npm audit`) |
+| `make format` | Formate le back (Pint) + le front (Prettier) |
+
+### Documentation
+
+| Cible | Description |
+|-------|-------------|
+| `make docs-install` | Installe les dépendances de la doc |
+| `make docs` | Serveur de doc VuePress (`http://localhost:8080`) |
+| `make docs-build` | Build statique de la doc |
+| `make docs-clean` | Nettoie les artefacts de build de la doc |
+
 ## Artisan
 
 ### Créer un Model

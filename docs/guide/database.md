@@ -70,3 +70,11 @@ Le fichier `DatabaseSeeder` est le point central pour remplir votre base de donn
 make seed
 # ou en local : php artisan db:seed
 ```
+
+### Données créées par le seeder
+
+| Donnée | Détail |
+|---|---|
+| Utilisateur de test | `toto@toto.com` (mot de passe : `totototo`) |
+| Features | Calculate Sum (1 crédit) et Calculate Difference (3 crédits) |
+| Packages | Basic (5 $ / 20 crédits), Silver (20 $ / 100), Gold (50 $ / 500) |
