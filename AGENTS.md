@@ -70,6 +70,11 @@ l'état réel du code** :
 
 ## Hygiène générale
 
+- **Design / thème** : le brief Stitch vit dans `design.md` ; toute
+  modification du thème ou d'un composant UI passe par le skill
+  `mockup-to-shadcn` (import des maquettes, extraction des tokens, boucle
+  pixel perfect : audit des tokens + Playwright).
+
 - **Commits** : suivre le skill `.agents/skills/commit/SKILL.md`
   (Conventional Commits — `feat:`, `fix:`, `docs:`, etc. — avec vérifications
   avant commit). Ce skill est partagé entre tous les agents (répertoire
