@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buy Credits — mockup</title>
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+    .pack { display: grid; gap: 0.8rem; align-content: start; }
+    .pack .price { display: flex; align-items: baseline; gap: 0.4rem; }
+    .pack .price .amount { font-size: 2.6rem; font-weight: 500; letter-spacing: -0.03em; }
+    .pack .rate { color: var(--muted); }
+    .pack ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; color: var(--muted); font-size: 0.95rem; }
+    .pack.best { border-color: var(--accent); }
+    .pack.best .tag { color: var(--accent); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand ts-title">Laravel React SaaS</div>
+      <nav class="nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="feature.html">Calculate Sum</a>
+        <a href="feature.html">Calculate Difference</a>
+        <a class="active" href="pricing.html">Buy Credits</a>
+      </nav>
+      <div class="user">
+        <span class="name">toto</span>
+        <span class="email">toto@toto.com</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="page-head">
+        <h1 class="ts-title">Credits</h1>
+        <span class="muted">checkout by Stripe, credited by webhook</span>
+      </div>
+
+      <div class="card measure">
+        <span class="value num">47</span>
+        <span class="unit">credits left — never expire</span>
+      </div>
+
+      <div class="packs">
+        <div class="card pack">
+          <h2 class="ts-title">Basic</h2>
+          <div class="price">
+            <span class="amount num">$5</span>
+          </div>
+          <span class="rate num">20 credits · $0.25 per credit</span>
+          <ul>
+            <li>Stripe Checkout</li>
+            <li>Credits never expire</li>
+          </ul>
+          <div><button class="btn-ghost"><span>Get started</span></button></div>
+        </div>
+
+        <div class="card pack">
+          <h2 class="ts-title">Silver</h2>
+          <div class="price">
+            <span class="amount num">$20</span>
+          </div>
+          <span class="rate num">100 credits · $0.20 per credit</span>
+          <ul>
+            <li>Stripe Checkout</li>
+            <li>Credits never expire</li>
+          </ul>
+          <div><button class="btn-ghost"><span>Get started</span></button></div>
+        </div>
+
+        <div class="card pack best">
+          <span class="tag">Best rate</span>
+          <h2 class="ts-title">Gold</h2>
+          <div class="price">
+            <span class="amount num">$50</span>
+          </div>
+          <span class="rate num">500 credits · $0.10 per credit</span>
+          <ul>
+            <li>Stripe Checkout</li>
+            <li>Credits never expire</li>
+          </ul>
+          <div><button class="btn"><span>Get started</span></button></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

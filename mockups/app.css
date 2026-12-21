@@ -1,0 +1,211 @@
+/* Mockup design system — direction "measure" (Familjen Grotesk, tabular figures).
+   Review only: these styles do not touch the app. */
+
+:root {
+  --bg: #101114;
+  --surface: #17181c;
+  --surface-2: #1d1f24;
+  --border: #2a2d33;
+  --text: #f2f1ec;
+  --muted: #99978e;
+  --accent: #e5a23c;
+  --accent-ink: #17140d;
+  --danger: #e26060;
+  --radius: 10px;
+  --font: "Familjen Grotesk", system-ui, sans-serif;
+}
+
+[data-theme="light"] {
+  --bg: #f4f2ec;
+  --surface: #ffffff;
+  --surface-2: #eeebe1;
+  --border: #dcd8cb;
+  --text: #1a1914;
+  --muted: #6e6b60;
+  --accent: #a06a12;
+  --accent-ink: #fffdf7;
+  --danger: #b23c3c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 15.5px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -0.02em; }
+a { color: inherit; }
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.ts-title { font-weight: 500; letter-spacing: -0.02em; }
+
+/* --- buttons --- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* --- fields --- */
+
+.field { display: grid; gap: 0.35rem; }
+.field label { font-size: 0.85rem; color: var(--muted); }
+
+.field input {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.8rem;
+  width: 100%;
+}
+
+.field input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* --- shell (sidebar + main) --- */
+
+.shell { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 0.9rem;
+  gap: 1.4rem;
+}
+
+.brand { font-weight: 500; font-size: 1.05rem; padding: 0.25rem 0.6rem; }
+
+.nav { display: grid; gap: 0.15rem; }
+
+.nav a {
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.nav a.active { color: var(--text); background: var(--surface-2); }
+
+.sidebar .user {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding: 0.8rem 0.6rem 0.2rem;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.sidebar .user .name { font-weight: 500; }
+.sidebar .user .email { color: var(--muted); font-size: 0.85rem; }
+
+.main { padding: 1.6rem 2.2rem 3rem; display: grid; gap: 1.6rem; align-content: start; }
+
+.page-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+
+.page-head h1 { font-size: 1.45rem; }
+
+/* --- cards, table --- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.4rem;
+}
+
+table { width: 100%; border-collapse: collapse; }
+
+th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 0.5rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: 0; }
+
+.muted { color: var(--muted); }
+.right { text-align: right; }
+
+/* --- measure block: one verified figure with its condition --- */
+
+.measure { display: flex; align-items: baseline; gap: 0.7rem; flex-wrap: wrap; }
+
+.measure .value {
+  font-size: clamp(2.6rem, 4vw, 3.6rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.measure .unit { color: var(--muted); font-size: 1.05rem; min-inline-size: 0; max-inline-size: 100%; }
+
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--text);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* --- narrow screens --- */
+
+@media (max-width: 820px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar {
+    flex-direction: row;
+    align-items: center;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 0.8rem 1.1rem;
+    gap: 1.2rem;
+  }
+  .nav { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; }
+  .sidebar .user { display: none; }
+  .main { padding: 1.2rem 1.1rem 2.5rem; }
+  .card { overflow-x: auto; }
+}
