@@ -43,6 +43,7 @@ export default defineUserConfig({
           children: [
             '/guide/development',
             '/guide/frontend',
+            '/guide/design',
             '/guide/commands',
           ],
         },

@@ -43,5 +43,6 @@ Le projet exige **PHP 8.3 minimum**. En local, vérifiez votre version avec
 - [Guide d'installation](/guide/installation)
 - [Configuration de la base de données](/guide/database)
 - [Frontend (shadcn/ui)](/guide/frontend)
+- [Design (Stitch & pixel perfect)](/guide/design)
 - [Démarrage de l'application](/guide/development)
 - [Commandes de développement](/guide/commands)

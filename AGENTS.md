@@ -54,6 +54,13 @@ Ne pas introduire de dépendance exigeant PHP >= 8.4.
 La doc (`docs/guide/`) est la vitrine du produit — **elle doit refléter
 l'état réel du code** :
 
+**Règle structure** : après **tout changement de structure du projet**
+(nouveau dossier ou renommage, nouveau fichier racine comme `design.md`,
+nouveau skill, nouveau Makefile target, déplacement de fichiers, changement
+de stack), la doc **doit** être mise à jour dans la même intervention —
+page concernée + sidebar si nécessaire. Une intervention n'est terminée
+que si la doc reflète la nouvelle structure.
+
 1. **Stack / versions** → mettre à jour `docs/guide/stack.md` (versions, packages).
 2. **Nouvelle fonctionnalité** → documenter dans `docs/guide/features.md`
    (ou créer une page dédiée) et l'ajouter à la sidebar (`docs/.vuepress/config.js`).
