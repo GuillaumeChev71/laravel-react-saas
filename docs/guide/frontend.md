@@ -56,7 +56,7 @@ modifiez-le librement.
 - **Dark mode** : activé par défaut via `class="dark"` sur `<html>`
   (`resources/views/app.blade.php`), variante `dark` déclarée avec
   `@custom-variant`.
-- Police **Geist** chargée par `@fontsource-variable/geist` (auto-hébergée).
+- Police **Familjen Grotesk** chargée par `@fontsource-variable/familjen-grotesk` (auto-hébergée, licence OFL).
 - Utilisez toujours les tokens sémantiques (`bg-muted`, `text-muted-foreground`,
   `border-border`, `text-destructive`...) plutôt que des couleurs `gray-*`.
 

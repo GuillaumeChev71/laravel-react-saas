@@ -1,5 +1,5 @@
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
-import { Head, Link } from "@inertiajs/react";
+import { Head, Link, usePage } from "@inertiajs/react";
 import {
     Card,
     CardFooter,
@@ -24,6 +24,7 @@ function getOperator(feature) {
 }
 
 export default function Dashboard({ usedFeatures }) {
+    const user = usePage().props.auth.user;
     const previousUrl = usedFeatures.links?.prev;
     const nextUrl = usedFeatures.links?.next;
 
@@ -37,7 +38,16 @@ export default function Dashboard({ usedFeatures }) {
         >
             <Head title="Dashboard" />
 
-            <div className="max-w-7xl mx-auto">
+            <div className="max-w-7xl mx-auto flex flex-col gap-6">
+                <Card className="flex flex-wrap items-baseline gap-4 p-6">
+                    <span className="text-5xl leading-none font-medium tracking-tight tabular-nums md:text-6xl">
+                        {user.available_credits}
+                    </span>
+                    <span className="text-lg text-muted-foreground">
+                        credits left — top up anytime
+                    </span>
+                </Card>
+
                 <Card>
                     <Table>
                         <TableHeader>

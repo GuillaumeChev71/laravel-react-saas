@@ -1,8 +1,7 @@
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
 import { Head } from "@inertiajs/react";
 import { Alert } from "@/components/ui/alert";
-import { Card, CardContent } from "@/components/ui/card";
-import { Coins } from "lucide-react";
+import { Card } from "@/components/ui/card";
 import PackagesPricingCards from "@/components/PackagesPricingCards";
 
 export default function Index({ auth, packages, features, success, error }) {
@@ -26,13 +25,13 @@ export default function Index({ auth, packages, features, success, error }) {
                     </Alert>
                 )}
 
-                <Card>
-                    <CardContent className="flex flex-col items-center justify-center gap-2 p-8">
-                        <Coins className="size-12 text-muted-foreground" />
-                        <p>
-                            You have {availableCredits} credits.
-                        </p>
-                    </CardContent>
+                <Card className="flex flex-wrap items-baseline gap-4 p-6">
+                    <span className="text-5xl leading-none font-medium tracking-tight tabular-nums md:text-6xl">
+                        {availableCredits}
+                    </span>
+                    <span className="text-lg text-muted-foreground">
+                        credits left — checkout by Stripe, credited by webhook
+                    </span>
                 </Card>
 
                 <PackagesPricingCards

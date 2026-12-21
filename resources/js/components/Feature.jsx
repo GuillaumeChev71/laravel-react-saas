@@ -8,10 +8,9 @@ import {
     CardHeader,
     CardTitle,
 } from "@/components/ui/card";
-import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Calculator, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 
 export default function Feature({ feature, answer, children }) {
     const { auth } = usePage().props;
@@ -34,12 +33,17 @@ export default function Feature({ feature, answer, children }) {
 
             <div className="max-w-2xl mx-auto">
                 {answer !== null && (
-                    <Alert className="mb-4">
-                        <Calculator />
-                        <AlertTitle>
-                            Result of the calculation: {answer}
-                        </AlertTitle>
-                    </Alert>
+                    <Card className="mb-4 flex flex-wrap items-baseline gap-4 p-6">
+                        <span className="text-5xl leading-none font-medium tracking-tight tabular-nums md:text-6xl">
+                            {answer}
+                        </span>
+                        <span className="text-lg text-muted-foreground">
+                            result of the calculation —{" "}
+                            {feature.required_credits}{" "}
+                            {feature.required_credits > 1 ? "credits" : "credit"}{" "}
+                            per run
+                        </span>
+                    </Card>
                 )}
 
                 <Card>

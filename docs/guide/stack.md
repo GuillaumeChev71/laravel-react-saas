@@ -16,7 +16,7 @@
 - **Composants UI** : [shadcn/ui](https://ui.shadcn.com/) (Radix UI + CVA)
 - **Styling** : Tailwind CSS v4 (config CSS-first, thème dark par défaut)
 - **Icônes** : [Lucide](https://lucide.dev/)
-- **Police** : Geist (auto-hébergée via `@fontsource-variable/geist`)
+- **Police** : Familjen Grotesk (auto-hébergée via `@fontsource-variable/familjen-grotesk`, licence OFL)
 - **Build** : Vite 7
 
 ## Versions verrouillées
