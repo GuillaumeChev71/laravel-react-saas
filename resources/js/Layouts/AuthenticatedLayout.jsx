@@ -176,11 +176,19 @@ export default function AuthenticatedLayout({ header, children }) {
                         className="mr-2 h-4"
                     />
                     <div className="ml-auto flex items-center gap-2">
-                        <Badge variant="outline" className="gap-1.5">
+                        <Badge
+                            variant="outline"
+                            className="h-8 min-w-24 justify-center gap-1.5"
+                        >
                             <Coins className="size-3.5" />
                             {availableCredits} credits
                         </Badge>
-                        <Button asChild size="sm" variant="outline">
+                        <Button
+                            asChild
+                            size="sm"
+                            variant="outline"
+                            className="h-8 min-w-24"
+                        >
                             <Link href={route("credit.index")}>
                                 Get More
                             </Link>
